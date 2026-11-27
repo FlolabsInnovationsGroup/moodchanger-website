@@ -16,7 +16,7 @@ type Panel = {
 const panels: Panel[] = [
   {
     key: "people",
-    label: "For People",
+    label: "For people",
     blurb: "Understand your routines to have personalized insights and guidance.",
     href: "/people",
     video: "/assets/people-hero.mp4",
@@ -24,7 +24,7 @@ const panels: Panel[] = [
   },
   {
     key: "athletes",
-    label: "For Athletes",
+    label: "For athletes",
     blurb:
       "Train your mind as precisely as your body. Pre-performance routines and recovery insights.",
     href: "/athletes",
@@ -33,7 +33,7 @@ const panels: Panel[] = [
   },
   {
     key: "pets",
-    label: "For Pets",
+    label: "For pets",
     blurb:
       "Notice anxiety, stress, and negative behavior patterns that your pet cannot tell you about.",
     href: "/pets",

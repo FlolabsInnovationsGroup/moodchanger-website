@@ -415,6 +415,9 @@ section{position:relative}
 }
 @media (max-width:760px){
   body{font-size:16px}
+}
+/* the full nav needs ~1100px; below that it collapses into the burger drawer */
+@media (max-width:1100px){
   .nav{position:fixed; inset:0 0 0 auto; width:min(86vw,360px); background:rgba(10,26,34,.97); backdrop-filter:blur(20px);
     flex-direction:column; align-items:stretch; justify-content:flex-start; gap:2px; padding:96px 16px 40px;
     transform:translateX(100%); transition:transform .5s var(--ease); overflow-y:auto; border-left:1px solid var(--line-d)}

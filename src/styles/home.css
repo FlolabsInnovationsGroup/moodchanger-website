@@ -1,188 +1,137 @@
 /* ============================================================
-   MoodChanger · Home — layout styles
-   Shares the cinematic design language of athletes.css
-   (tokens, header, footer, media, reveals all inherited)
+   MoodChanger · Home
+   Direction: attentive, steady, a little sunny. World: early city
+   crossings and a glance at the wrist. Neutrals stay navy ink and
+   sage grey; yellow is the one accent. Signature: a small yellow dot
+   that marks live data (hero readout, video tag).
+   Spacing sits on a 4px grid.
    ============================================================ */
 
-/* ---------- HERO (full-screen headline, zoom-out entrance) ---------- */
-.page-home .home-hero{position:relative; background:var(--ink); color:#fff; overflow:hidden;
-  min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:clamp(120px,16vh,180px) 0 clamp(80px,10vh,120px)}
+.page-home{--home-ease:cubic-bezier(.2,.7,.3,1)}
+
+/* ---------- HERO: crossing scene, copy left, readout right ---------- */
+.page-home .home-hero{position:relative; background:var(--ink); color:var(--on-dark); overflow:hidden;
+  min-height:100svh; display:flex; align-items:center; padding:136px 0 96px}
 .page-home .home-hero::after{content:""; position:absolute; inset:0; z-index:0;
   background:url(/assets/home-hero.webp) center/cover no-repeat}
 .page-home .home-hero::before{content:""; position:absolute; inset:0; z-index:1;
-  background:linear-gradient(180deg, rgba(8,16,22,.78) 0%, rgba(8,16,22,.62) 45%, rgba(8,16,22,.82) 100%)}
-.page-home .home-hero .inner, .page-home .home-hero .hero-cue{position:relative; z-index:2}
-.page-home .home-hero .glow{position:absolute; inset:0; z-index:0;
-  background:
-    radial-gradient(60% 50% at 50% 0%, rgba(253,224,53,.14), transparent 70%),
-    radial-gradient(90% 70% at 80% 10%, rgba(157,82,235,.12), transparent 65%),
-    linear-gradient(180deg, var(--ink-brand), var(--ink))}
-.page-home .home-hero .grid-bg{position:absolute; inset:0; z-index:0; opacity:.5;
-  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-  background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%, #000, transparent 75%);
-          mask-image:radial-gradient(120% 90% at 50% 0%, #000, transparent 75%)}
-.page-home .home-hero .inner{position:relative; z-index:2; width:min(1500px,94vw); margin-inline:auto; text-align:center;
-  opacity:1; transform-origin:center 42%; animation:heroZoom 1.5s cubic-bezier(.16,.84,.34,1) both}
-@keyframes heroZoom{from{transform:scale(1.14)} to{transform:scale(1)}}
+  background:linear-gradient(90deg, rgba(8,16,22,.86) 0%, rgba(8,16,22,.72) 48%, rgba(8,16,22,.5) 100%)}
+.page-home .home-hero .inner{position:relative; z-index:2; width:min(var(--maxw),90vw); margin-inline:auto;
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:64px; align-items:center;
+  animation:homeRise .6s var(--home-ease) both}
+@keyframes homeRise{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
 @media (prefers-reduced-motion:reduce){.page-home .home-hero .inner{animation:none}}
-.page-home .home-hero .head-accent{font-size:clamp(2.4rem,6.6vw,5.4rem); font-weight:800; letter-spacing:-.035em; color:var(--yellow);
-  line-height:1.02; text-wrap:balance; max-width:none; margin-inline:auto; text-shadow:0 2px 40px rgba(253,224,53,.18)}
-.page-home .home-hero .sub{margin-top:clamp(22px,3vw,32px); font-size:clamp(1.1rem,1.7vw,1.5rem); line-height:1.5; color:var(--muted-d); font-weight:400}
-.page-home .home-hero .sub .strong{color:#fff; font-weight:600}
-.page-home .home-hero .sub .caipo{color:var(--caipo); font-weight:600}
-.page-home .home-hero .hero-cue{margin-top:clamp(40px,6vh,72px); display:inline-flex; flex-direction:column; align-items:center; gap:12px}
-.page-home .home-hero .hero-cta{margin-top:clamp(30px,4.4vh,48px); display:inline-flex; align-items:center; justify-content:center;
-  padding:16px 34px; border-radius:999px; background:var(--yellow); color:#0a1116; font-weight:800; font-size:1.02rem;
-  letter-spacing:-.01em; box-shadow:0 14px 34px -14px rgba(253,224,53,.6); transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
-.page-home .home-hero .hero-cta:hover{transform:translateY(-2px); box-shadow:0 20px 44px -14px rgba(253,224,53,.75)}
-.page-home .home-hero .hero-cue .txt{font-size:.72rem; letter-spacing:.28em; text-transform:uppercase; color:rgba(255,255,255,.55)}
-.page-home .home-hero .hero-cue .ln{width:1px; height:46px; background:linear-gradient(180deg, rgba(255,255,255,.5), transparent); position:relative; overflow:hidden}
-.page-home .home-hero .hero-cue .ln::after{content:""; position:absolute; left:0; top:-50%; width:100%; height:50%; background:var(--yellow); animation:cueDown 1.9s var(--ease) infinite}
-@keyframes cueDown{0%{top:-50%}100%{top:110%}}
-@media (prefers-reduced-motion:reduce){.page-home .home-hero .hero-cue .ln::after{animation:none}}
 
-/* presentation showcase */
-.page-home .showcase{position:relative; z-index:2; width:min(1180px,92vw); margin:clamp(48px,6vw,76px) auto 0}
-.page-home .showcase.reveal{transform:translateY(42px) scale(.975)}
-.page-home .showcase.reveal.in{transform:none}
-.page-home .showcase-frame{position:relative; border-radius:24px; overflow:hidden; border:1px solid var(--line-d);
-  background:linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); padding:12px;
-  box-shadow:0 50px 110px -40px rgba(0,0,0,.7); transition:border-color .5s var(--ease), box-shadow .5s var(--ease)}
-.page-home .showcase-frame:hover{border-color:rgba(253,224,53,.32); box-shadow:0 50px 110px -34px rgba(253,224,53,.14)}
-.page-home .showcase-video{position:relative; width:100%; padding-top:56.25%; border-radius:14px; overflow:hidden; background:#000}
-.page-home .showcase-video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
-.page-home .showcase-bar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 10px 6px}
-.page-home .showcase-bar .live{display:inline-flex; align-items:center; gap:10px; font-size:.92rem; font-weight:500; color:rgba(255,255,255,.92)}
-.page-home .showcase-bar .live .dot{width:9px; height:9px; border-radius:50%; background:var(--yellow);
-  box-shadow:0 0 0 0 rgba(253,224,53,.6); animation:pulse 2.4s infinite}
-.page-home .showcase-bar .open{display:inline-flex; align-items:center; gap:9px; padding:11px 20px; border-radius:999px;
-  background:var(--yellow); color:var(--text); font-weight:600; font-size:.92rem; transition:transform .3s var(--ease), box-shadow .3s}
-.page-home .showcase-bar .open:hover{transform:translateY(-2px); box-shadow:0 14px 30px -12px rgba(253,224,53,.7)}
-.page-home .showcase-bar .open svg{width:14px; height:14px}
+.page-home .home-hero h1{font-size:clamp(2.5rem,5.2vw,4.5rem); font-weight:500; line-height:1.04; letter-spacing:-.03em;
+  color:var(--on-dark); max-width:16ch; text-wrap:balance}
+.page-home .home-hero .sub{margin-top:24px; max-width:46ch; font-size:clamp(1.06rem,1.4vw,1.25rem); line-height:1.55;
+  color:var(--on-dark-muted)}
+.page-home .hero-actions{margin-top:40px; display:flex; flex-wrap:wrap; align-items:center; gap:24px}
+.page-home .hero-cta{display:inline-flex; align-items:center; justify-content:center; height:52px; padding:0 28px;
+  border-radius:26px; background:var(--yellow); color:#0a1116; font-weight:600; font-size:1rem;
+  transition:background-color .2s var(--home-ease), transform .12s var(--home-ease)}
+.page-home .hero-cta:hover{background:#fde64f}
+.page-home .hero-cta:active{transform:scale(.98)}
+.page-home .hero-link{font-weight:500; font-size:1rem; color:var(--on-dark); text-decoration:underline;
+  text-decoration-color:rgba(255,255,255,.32); text-underline-offset:6px; transition:text-decoration-color .2s var(--home-ease)}
+.page-home .hero-link:hover{text-decoration-color:var(--on-dark)}
+.page-home .hero-cta:focus-visible, .page-home .hero-link:focus-visible{outline:2px solid var(--yellow); outline-offset:4px}
 
-/* ---------- CHALLENGE (matches Solution: centered header + card grid on dark band) ---------- */
-.page-home #challenge .challenge{display:block; margin-top:0}
-.page-home #challenge .challenge-aside{position:static; text-align:center; max-width:none}
-.page-home #challenge .challenge-aside .sub{margin:18px auto 0; max-width:60ch; color:var(--muted-d)}
-.page-home #challenge .challenge-list{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:clamp(54px,7vw,84px)}
-.page-home #challenge .ch-item{position:relative; display:block; text-align:center; overflow:hidden;
-  background:var(--card); border:1px solid var(--line-l); border-radius:20px; padding:38px 30px 36px;
-  box-shadow:0 18px 40px -30px rgba(13,36,48,.2);
-  transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s}
-.page-home #challenge .ch-item::before{content:""; position:absolute; left:0; top:0; height:3px; width:100%; background:var(--yellow);
-  transform:scaleX(0); transform-origin:left; transition:transform .5s var(--ease)}
-.page-home #challenge .ch-item:hover{transform:translateY(-6px); box-shadow:0 38px 64px -38px rgba(13,36,48,.32); border-color:var(--line-2)}
-.page-home #challenge .ch-item:hover::before{transform:scaleX(1)}
-.page-home #challenge .ch-item .ic{width:76px; height:76px; border-radius:20px; margin:0 auto 24px;
-  background:rgba(253,224,53,.16); border:1px solid rgba(253,224,53,.34); color:var(--yellow-deep)}
-.page-home #challenge .ch-item:hover .ic{transform:translateY(-4px); background:rgba(253,224,53,.16)}
-.page-home #challenge .ch-item .ic svg{width:36px; height:36px}
-.page-home #challenge .ch-item h3{font-size:1.45rem; font-weight:700; letter-spacing:-.02em; color:var(--text)}
-.page-home #challenge .ch-item p{margin-top:13px; color:var(--text-muted); font-size:1.02rem; line-height:1.6; max-width:none}
+/* readout card: the product moment */
+.page-home .readout{margin:0; justify-self:end; width:100%; max-width:400px; padding:24px; border-radius:20px;
+  background:rgba(10,26,34,.9); border:1px solid rgba(255,255,255,.1); box-shadow:0 32px 64px -32px rgba(0,0,0,.7)}
+.page-home .ro-fig, .page-home .ro-delta{font-variant-numeric:tabular-nums}
+.page-home .ro-head{display:flex; align-items:center; justify-content:space-between; padding-bottom:16px;
+  border-bottom:1px solid rgba(255,255,255,.08)}
+.page-home .ro-title{display:inline-flex; align-items:center; gap:8px; font-weight:500; font-size:.95rem; color:var(--on-dark)}
+.page-home .live-dot{width:8px; height:8px; border-radius:50%; background:var(--yellow)}
+.page-home .ro-time{font-size:.85rem; color:var(--on-dark-dim)}
+.page-home .ro-stats{margin:0; display:flex; flex-direction:column}
+.page-home .ro-stats > div{display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:4px 16px;
+  padding:16px 0; border-bottom:1px solid rgba(255,255,255,.08)}
+.page-home .ro-stats dt{font-size:.9rem; color:var(--on-dark-muted)}
+.page-home .ro-stats dd{margin:0; display:contents}
+.page-home .ro-fig{grid-column:2; grid-row:1; font-size:1.5rem; font-weight:500; letter-spacing:-.01em; color:var(--on-dark); text-align:right}
+.page-home .ro-delta{grid-column:1 / -1; grid-row:2; font-size:.8rem; color:var(--on-dark-dim)}
+.page-home .ro-nudge{padding-top:16px; font-size:.95rem; line-height:1.5; color:var(--on-dark)}
+.page-home .ro-label{display:block; margin-bottom:4px; font-size:.8rem; color:var(--on-dark-dim)}
 
-/* ---------- CHALLENGE (editorial: sticky title + divided list) ---------- */
-.page-home .challenge{display:grid; grid-template-columns:.82fr 1.18fr; gap:clamp(40px,6vw,90px); align-items:start; margin-top:clamp(40px,5vw,60px)}
+/* ---------- section heads (left aligned) ---------- */
+.page-home .section-head{max-width:720px}
+.page-home .section-head h2, .page-home .challenge-aside h2{margin:0; font-size:clamp(2rem,4vw,3.25rem); font-weight:500; letter-spacing:-.025em; color:var(--text)}
+.page-home .section-head .sub, .page-home .challenge-aside .sub{margin-top:16px; font-size:clamp(1.05rem,1.4vw,1.2rem); line-height:1.6; color:var(--text-muted); max-width:52ch}
+
+/* ---------- CHALLENGE: sticky title + divided two-column list ---------- */
+.page-home .challenge{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:64px; align-items:start}
 .page-home .challenge-aside{position:sticky; top:120px}
-.page-home .challenge-aside .sub{margin-top:22px; color:var(--muted-l); font-size:1.12rem; line-height:1.6; max-width:34ch}
-.page-home .challenge-list{display:flex; flex-direction:column}
-.page-home .ch-item{display:grid; grid-template-columns:auto 1fr; gap:clamp(20px,3vw,38px); padding:clamp(26px,3vw,38px) 0;
-  border-top:1px solid var(--line-l); align-items:flex-start}
-.page-home .ch-item:first-child{border-top:0}
-.page-home .ch-item .ic{flex:none; width:54px; height:54px; border-radius:14px; display:grid; place-items:center;
-  background:rgba(47,111,224,.12); border:1px solid rgba(47,111,224,.32); color:#2f6fe0; transition:transform .45s var(--ease), background .45s}
-.page-home .ch-item:hover .ic{transform:translateY(-3px); background:rgba(47,111,224,.2)}
-.page-home .ch-item .ic svg{width:26px; height:26px}
-.page-home .ch-item h3{font-size:clamp(1.3rem,2.1vw,1.7rem); font-weight:600; letter-spacing:-.02em}
-.page-home .ch-item p{margin-top:10px; color:var(--muted-l); font-size:1.05rem; line-height:1.6; max-width:54ch}
+.page-home .challenge-list{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; column-gap:48px}
+.page-home .ch-item{display:grid; grid-template-columns:20px 1fr; column-gap:12px; row-gap:8px; align-content:start;
+  padding:24px 0 28px; border-top:1px solid var(--line-2)}
+.page-home .ch-item .ic{grid-row:1; width:20px; height:20px; margin-top:2px; color:var(--text-muted)}
+.page-home .ch-item .ic svg{width:20px; height:20px; display:block}
+.page-home .ch-item h3{grid-column:2; font-size:1.2rem; font-weight:500; letter-spacing:-.01em; line-height:1.3; color:var(--text)}
+.page-home .ch-item p{grid-column:2; color:var(--text-muted); font-size:1rem; line-height:1.6}
 
-/* ---------- SOLUTION (light band, clean tile grid) ---------- */
-.page-home .solution-grid{margin-top:clamp(54px,7vw,84px); display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
-.page-home .sol{position:relative; background:var(--card); border:1px solid var(--line-l); border-radius:20px; padding:38px 30px 36px; overflow:hidden; text-align:center;
-  box-shadow:0 18px 40px -30px rgba(13,36,48,.2);
-  transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s}
-.page-home .sol::before{content:""; position:absolute; left:0; top:0; height:3px; width:100%; background:var(--yellow); transform:scaleX(0); transform-origin:left; transition:transform .5s var(--ease)}
-.page-home .sol:hover{transform:translateY(-6px); box-shadow:0 38px 64px -38px rgba(13,36,48,.32); border-color:var(--line-2)}
-.page-home .sol:hover::before{transform:scaleX(1)}
-.page-home .sol .ic{width:76px; height:76px; border-radius:20px; display:grid; place-items:center; margin:0 auto 24px;
-  background:rgba(253,224,53,.16); border:1px solid rgba(253,224,53,.34); color:var(--yellow-deep); transition:transform .45s var(--ease)}
-.page-home .sol:hover .ic{transform:translateY(-4px)}
-.page-home .sol .ic svg{width:36px; height:36px}
-.page-home .sol h3{font-size:1.45rem; font-weight:700; letter-spacing:-.02em; color:var(--text)}
-.page-home .sol p{margin-top:13px; color:var(--text-muted); font-size:1.02rem; line-height:1.6}
+/* ---------- SOLUTION: left-aligned cards ---------- */
+.page-home .solution-grid{margin-top:56px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.page-home .sol{display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line);
+  border-radius:16px; padding:28px; transition:border-color .2s var(--home-ease)}
+.page-home .sol:hover{border-color:var(--line-2)}
+.page-home .sol .ic{width:40px; height:40px; border-radius:10px; display:grid; place-items:center; margin-bottom:24px;
+  background:var(--surface); color:var(--text)}
+.page-home .sol .ic svg{width:20px; height:20px}
+.page-home .sol h3{font-size:1.2rem; font-weight:500; letter-spacing:-.01em; line-height:1.3; color:var(--text)}
+.page-home .sol p{margin-top:8px; color:var(--text-muted); font-size:1rem; line-height:1.6}
+.page-home .sol .sol-inputs{margin-top:auto; padding-top:20px; font-size:.9rem; line-height:1.5; color:var(--text)}
+.page-home .sol .sol-inputs span{display:block; margin-bottom:4px; font-size:.8rem; color:var(--text-muted)}
 
-/* ---------- HOW IT WORKS (tabbed video: big screen + tabs below) ---------- */
-.page-home .how-stage{margin-top:clamp(48px,6vw,76px)}
+/* ---------- HOW IT WORKS: video + tabs ---------- */
+.page-home .how-stage{margin-top:48px}
 .page-home .how-screen{position:relative; width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
-  aspect-ratio:16/9; max-height:88vh; overflow:hidden; background:var(--ink)}
-.page-home .how-panel{position:absolute; inset:0; opacity:0; visibility:hidden; transform:scale(1.05);
-  transition:opacity .7s var(--ease), transform 1s var(--ease)}
-.page-home .how-panel.active{opacity:1; visibility:visible; transform:none}
-.page-home .how-panel img, .page-home .how-panel video{width:100%; height:100%; object-fit:cover; display:block}
-.page-home .how-panel .media{position:absolute; inset:0}
-.page-home .how-panel .grain{position:absolute; inset:0; color:rgba(255,255,255,.16);
-  background-image:radial-gradient(currentColor .9px, transparent 1.5px); background-size:9px 9px;
-  -webkit-mask-image:radial-gradient(120% 120% at 50% 30%, #000 0%, transparent 72%); mask-image:radial-gradient(120% 120% at 50% 30%, #000 0%, transparent 72%)}
-.page-home .how-panel .glyph{position:absolute; inset:0; display:grid; place-items:center; color:rgba(255,255,255,.2)}
-.page-home .how-panel .glyph svg{width:92px; height:92px}
-.page-home .how-panel::before{content:""; position:absolute; top:0; left:0; right:0; height:0; display:none}
-.page-home .how-panel::after{content:""; position:absolute; bottom:0; left:0; right:0; height:0; display:none}
-.page-home .how-panel .play{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2;
-  width:78px; height:78px; border-radius:50%; display:grid; place-items:center; background:rgba(253,224,53,.92); color:var(--text);
-  box-shadow:0 16px 40px -12px rgba(253,224,53,.6)}
-.page-home .how-panel .play svg{width:28px; height:28px; margin-left:3px}
-.page-home .how-panel .tag{position:absolute; left:20px; bottom:18px; z-index:3; display:inline-flex; align-items:center; gap:9px;
-  font-size:.64rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.78);
-  background:rgba(10,26,34,.46); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(6px); padding:6px 11px; border-radius:999px}
-.page-home .how-panel .tag .dot{width:6px; height:6px; border-radius:50%; background:var(--yellow)}
+  aspect-ratio:16/9; max-height:88vh; overflow:hidden; background:var(--surface)}
+.page-home .how-panel{position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .5s var(--home-ease), visibility .5s}
+.page-home .how-panel.active{opacity:1; visibility:visible}
+.page-home .how-panel video{width:100%; height:100%; object-fit:cover; display:block}
+.page-home .how-panel .tag{position:absolute; left:24px; bottom:24px; z-index:3; display:inline-flex; align-items:center; gap:8px;
+  font-size:.85rem; font-weight:500; color:var(--on-dark); background:rgba(10,26,34,.72); padding:6px 12px; border-radius:8px}
+.page-home .how-panel .tag .dot{width:8px; height:8px; border-radius:50%; background:var(--yellow)}
 
-.page-home .how-tabs{margin-top:clamp(22px,2.6vw,32px); display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(22px,3.5vw,58px)}
-.page-home .how-tab{position:relative; cursor:pointer; padding-top:24px; border-top:2px solid var(--line-2); transition:border-color .4s var(--ease), opacity .4s var(--ease); opacity:.55}
-.page-home .how-tab::after{content:""; position:absolute; top:-2px; left:0; height:2px; width:100%; background:var(--yellow); transform:scaleX(0); transform-origin:left; transition:transform .55s var(--ease)}
+.page-home .how-tabs{margin-top:32px; display:grid; grid-template-columns:repeat(3,1fr); gap:48px}
+.page-home .how-tab{position:relative; display:flex; flex-direction:column; cursor:pointer; padding-top:24px; border-top:2px solid var(--line-2)}
+.page-home .how-tab::after{content:""; position:absolute; top:-2px; left:0; height:2px; width:100%; background:var(--yellow-deep);
+  transform:scaleX(0); transform-origin:left; transition:transform .4s var(--home-ease)}
 .page-home .how-tab.active::after{transform:scaleX(1)}
-.page-home .how-tab.active{opacity:1}
-.page-home .how-tab h3{font-size:clamp(1.3rem,2.1vw,1.75rem); font-weight:600; letter-spacing:-.02em; color:var(--text); transition:color .4s}
-.page-home .how-tab.active h3{color:var(--text)}
-.page-home .how-tab p{margin-top:13px; color:var(--text-muted); font-size:1.04rem; line-height:1.6; transition:color .4s; max-width:42ch; min-height:5.4em}
-.page-home .how-tab.active p{color:var(--text-muted)}
-.page-home .how-tab .explore{margin-top:76px; display:inline-flex; align-items:center; gap:8px; color:#0a1116; background:var(--yellow); font-weight:600; font-size:.94rem; padding:10px 18px; border-radius:999px; transition:gap .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease)}
-.page-home .how-tab .explore svg{stroke:#0a1116; width:16px; height:16px}
-.page-home .how-tab:hover .explore{transform:translateY(-2px); box-shadow:0 12px 26px -12px rgba(253,224,53,.7); gap:15px}
-.page-home .how-tab .explore svg{width:17px; height:17px}
-/* keep all three tabs' Explore buttons on one baseline */
-.page-home .how-tab{display:flex; flex-direction:column}
-.page-home .how-tab .explore{align-self:flex-start; margin-top:28px}
-.page-home .sol-inputs{margin-top:10px; font-size:.9rem; line-height:1.45; color:var(--text-dim); font-weight:600; letter-spacing:.01em}
-.page-home .sol-inputs::before{content:"Inputs: "; color:var(--yellow-txt); font-weight:700}
-/* NOTE (Next.js port): the `.nav .cta-item` rules that lived here were byte-for-byte
-   duplicates of the ones in app/globals.css and target the header, which now sits
-   outside this page's scope wrapper. Removed — globals.css already applies them. */
+.page-home .how-tab h3{font-size:clamp(1.25rem,1.8vw,1.5rem); font-weight:500; letter-spacing:-.015em; color:var(--text-muted); transition:color .2s var(--home-ease)}
+.page-home .how-tab.active h3, .page-home .how-tab:hover h3{color:var(--text)}
+.page-home .how-tab p{margin-top:12px; color:var(--text-muted); font-size:1rem; line-height:1.6; max-width:42ch}
+.page-home .how-tab .explore{align-self:flex-start; margin-top:24px; display:inline-flex; align-items:center; gap:8px;
+  font-weight:500; font-size:.95rem; color:var(--text); text-decoration:underline; text-decoration-color:var(--line-2);
+  text-underline-offset:6px; transition:text-decoration-color .2s var(--home-ease)}
+.page-home .how-tab .explore svg{width:16px; height:16px; transition:transform .2s var(--home-ease)}
+.page-home .how-tab .explore:hover{text-decoration-color:var(--text)}
+.page-home .how-tab .explore:hover svg{transform:translateX(2px)}
+.page-home .how-tab .explore:focus-visible{outline:2px solid var(--yellow-deep); outline-offset:4px; border-radius:4px}
+
+/* how section follows the theme */
+.page-home #how.band.dark, .page-home #how{background:var(--surface); color:var(--text)}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1000px){
-  .page-home .challenge{grid-template-columns:1fr; gap:30px}
+  .page-home .home-hero{padding:120px 0 72px}
+  .page-home .home-hero .inner{grid-template-columns:1fr; gap:48px}
+  .page-home .readout{justify-self:start}
+  .page-home .challenge{grid-template-columns:1fr; gap:32px}
   .page-home .challenge-aside{position:static}
-  .page-home #challenge .challenge-list{grid-template-columns:1fr 1fr}
   .page-home .solution-grid{grid-template-columns:1fr 1fr}
   .page-home .how-tabs{grid-template-columns:1fr; gap:0}
-  .page-home .how-tab{padding:20px 0; border-top:2px solid var(--line-2)}
-  .page-home .how-tab.active{border-color:var(--yellow)}
+  .page-home .how-tab{padding:20px 0 24px}
   .page-home .how-tab::after{display:none}
+  .page-home .how-tab.active{border-top-color:var(--yellow-deep)}
 }
 @media (max-width:680px){
-  .page-home #challenge .challenge-list{grid-template-columns:1fr}
+  .page-home .home-hero h1{font-size:2.25rem}
+  .page-home .home-hero::before{background:rgba(8,16,22,.78)}
+  .page-home .challenge-list{grid-template-columns:1fr}
   .page-home .solution-grid{grid-template-columns:1fr}
-  .page-home .showcase-bar{flex-wrap:wrap; gap:12px}
+  .page-home .readout{padding:20px}
 }
-
-
-/* ===== THEME: How section follows theme (light bg + dark text in light) ===== */
-.page-home #how.band.dark, .page-home #how{background:var(--surface); color:var(--text);
-  --muted-d:var(--text-muted); --muted-d2:var(--text-dim); --line-d:var(--line)}
-.page-home #how .section-head h2{color:var(--text)}
-/* the video screen keeps a neutral fill behind the footage */
-.page-home #how .how-screen{background:var(--surface)}
-/* home hero stays fixed dark (it sets --ink bg + #fff text already) */
-.page-home .home-hero .sub{color:var(--on-dark-muted)}
-.page-home .home-hero .sub .strong{color:var(--on-dark)}
