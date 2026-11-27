@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight } from "@/components/icons";
 
 type Panel = {
@@ -46,11 +46,17 @@ const panels: Panel[] = [
  * Tabbed video stage. Each clip stays `preload="none"` until its panel is
  * selected (and the initially-active one until the module nears the viewport),
  * so the home page never downloads three videos up front.
+ *
+ * Accessibility: the tabs are real buttons in a tablist (arrow keys move
+ * between them), the looping clip has a pause control, and visitors who ask
+ * for reduced motion get the still poster until they press play.
  */
 export default function HowItWorks() {
   const [active, setActive] = useState(panels[0].key);
+  const [paused, setPaused] = useState(false);
   const screen = useRef<HTMLDivElement>(null);
   const videos = useRef(new Map<string, HTMLVideoElement>());
+  const tabs = useRef(new Map<string, HTMLButtonElement>());
 
   const play = (key: string) => {
     const v = videos.current.get(key);
@@ -62,7 +68,13 @@ export default function HowItWorks() {
   };
 
   // Load the initially-active panel's video only when the module scrolls near.
+  // Reduced-motion visitors start paused on the poster.
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of a media query on mount
+      setPaused(true);
+      return;
+    }
     const node = screen.current;
     if (!node) return;
     if (!("IntersectionObserver" in window)) {
@@ -82,8 +94,34 @@ export default function HowItWorks() {
   }, []);
 
   const select = (key: string) => {
+    videos.current.get(active)?.pause();
     setActive(key);
-    play(key);
+    if (!paused) play(key);
+  };
+
+  const togglePause = () => {
+    const v = videos.current.get(active);
+    if (paused) {
+      setPaused(false);
+      play(active);
+    } else {
+      setPaused(true);
+      v?.pause();
+    }
+  };
+
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (index + 1) % panels.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+      next = (index - 1 + panels.length) % panels.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = panels.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    const key = panels[next].key;
+    select(key);
+    tabs.current.get(key)?.focus();
   };
 
   return (
@@ -93,6 +131,9 @@ export default function HowItWorks() {
           <div
             className={`how-panel${p.key === active ? " active" : ""}`}
             data-panel={p.key}
+            id={`how-panel-${p.key}`}
+            role="tabpanel"
+            aria-labelledby={`how-tab-${p.key}`}
             key={p.key}
           >
             <video
@@ -102,6 +143,8 @@ export default function HowItWorks() {
               playsInline
               preload="none"
               poster={p.poster}
+              aria-hidden="true"
+              tabIndex={-1}
               ref={(el) => {
                 if (el) videos.current.set(p.key, el);
                 else videos.current.delete(p.key);
@@ -110,33 +153,60 @@ export default function HowItWorks() {
               <source src={p.video} type="video/mp4" />
             </video>
             <span className="tag">
-              <span className="dot" />
+              <span className="dot" aria-hidden="true" />
               {p.label}
             </span>
           </div>
         ))}
+        <button
+          type="button"
+          className="how-pause"
+          onClick={togglePause}
+          aria-pressed={paused}
+          aria-label={paused ? "Play video" : "Pause video"}
+        >
+          {paused ? (
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13l10.5-6.5z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+            </svg>
+          )}
+        </button>
       </div>
 
-      <div className="how-tabs">
-        {panels.map((p) => (
-          <div
-            className={`how-tab${p.key === active ? " active" : ""}`}
-            data-tab={p.key}
-            key={p.key}
-            onClick={(e) => {
-              // let the Explore link navigate instead of just switching tabs
-              if ((e.target as HTMLElement).closest(".explore")) return;
-              select(p.key);
-            }}
-          >
-            <h3>{p.label}</h3>
-            <p>{p.blurb}</p>
-            <Link className="explore" href={p.href}>
-              Explore
-              <ArrowRight />
-            </Link>
-          </div>
-        ))}
+      <div className="how-tabs" role="tablist" aria-label="Who MoodChanger.ai is for">
+        {panels.map((p, i) => {
+          const on = p.key === active;
+          return (
+            <div className={`how-tab${on ? " active" : ""}`} data-tab={p.key} key={p.key}>
+              <button
+                type="button"
+                role="tab"
+                id={`how-tab-${p.key}`}
+                aria-selected={on}
+                aria-controls={`how-panel-${p.key}`}
+                tabIndex={on ? 0 : -1}
+                className="how-tab-btn"
+                onClick={() => select(p.key)}
+                onKeyDown={(e) => onTabKey(e, i)}
+                ref={(el) => {
+                  if (el) tabs.current.set(p.key, el);
+                  else tabs.current.delete(p.key);
+                }}
+              >
+                <span className="how-tab-title">{p.label}</span>
+                <span className="how-tab-blurb">{p.blurb}</span>
+              </button>
+              <Link className="explore" href={p.href}>
+                Explore<span className="sr-only"> {p.label.replace("For ", "MoodChanger.ai for ")}</span>
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

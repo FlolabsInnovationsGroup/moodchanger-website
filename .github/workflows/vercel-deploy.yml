@@ -10,7 +10,8 @@ on:
 
 jobs:
   deploy-preview:
-    if: github.event_name == 'pull_request'
+    # ash_ui is a design branch that must never be deployed, not even as a preview
+    if: github.event_name == 'pull_request' && github.head_ref != 'ash_ui'
     runs-on: ubuntu-latest
 
     steps:
