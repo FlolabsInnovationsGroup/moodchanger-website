@@ -221,7 +221,7 @@ export default function AthletesPage() {
                   <div className="step" key={s.n}>
                     <div className="n">{s.n}</div>
                     <div>
-                      <h4>{s.title}</h4>
+                      <h3>{s.title}</h3>
                       <p>{s.body}</p>
                     </div>
                   </div>

@@ -229,7 +229,7 @@ export default function PetsPage() {
                       {/* eslint-disable-next-line @next/next/no-img-element -- CSS crops each animal's face via object-position */}
                       <img src={f.src} alt={f.alt} loading="lazy" />
                     </span>
-                    <h4>{f.title}</h4>
+                    <h3>{f.title}</h3>
                     <p>{f.body}</p>
                   </div>
                 ))}
@@ -281,7 +281,7 @@ export default function PetsPage() {
                     <div className="step" key={s.n}>
                       <div className="n">{s.n}</div>
                       <div>
-                        <h4>{s.title}</h4>
+                        <h3>{s.title}</h3>
                         <p>{s.body}</p>
                       </div>
                     </div>

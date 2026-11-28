@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 const seo = {
   title: `Wearables — ${site.name}`,
   description:
-    "Twelve AI-connected wearables — smart glasses, EEG hardware, rings, insoles, exoskeletons and more — each paired with CAIPO for real-time insight into focus, recovery and wellbeing.",
+    "Twelve AI-connected wearables — smart glasses, EEG hardware, rings, insoles, exoskeletons and more — paired with CAIPO for focus, recovery and wellbeing.",
   path: "/wearables",
 } as const;
 
