@@ -96,6 +96,7 @@ export default function HowItWorks() {
             key={p.key}
           >
             <video
+              aria-label={`${p.label}: ${p.blurb}`}
               className="how-video"
               muted
               loop

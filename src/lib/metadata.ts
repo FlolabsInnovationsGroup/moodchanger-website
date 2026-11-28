@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "./site";
+import { socialCards, type SocialPath } from "./social";
 
 /**
  * Builds a route's metadata.
@@ -21,10 +22,13 @@ export function pageMetadata({
   title: string;
   description: string;
   /** Route path, e.g. "/pets". */
-  path: string;
+  path: SocialPath;
   socialTitle?: string;
   socialDescription?: string;
 }): Metadata {
+  // each route ships its own generated card (app/<route>/opengraph-image.tsx)
+  const imageBase = path === "/" ? "" : path;
+  const imageAlt = socialCards[path].alt;
   return {
     title: { absolute: title },
     description,
@@ -38,10 +42,10 @@ export function pageMetadata({
       url: path,
       images: [
         {
-          url: "/opengraph-image",
+          url: `${imageBase}/opengraph-image`,
           width: 1200,
           height: 630,
-          alt: `${site.name} — ${site.tagline}`,
+          alt: imageAlt,
         },
       ],
     },
@@ -49,7 +53,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description: socialDescription,
-      images: ["/twitter-image"],
+      images: [{ url: `${imageBase}/twitter-image`, alt: imageAlt }],
     },
   };
 }

@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
 import "@/styles/home.css";
 import HowItWorks from "@/components/home/HowItWorks";
+import JsonLd from "@/components/site/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
+import { pageGraph } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 // the home page keeps the bare brand name, as in the original <title>
-export const metadata: Metadata = pageMetadata({
+const seo = {
   title: site.name,
   description: site.description,
   path: "/",
+} as const;
+
+export const metadata: Metadata = pageMetadata({
+  ...seo,
   socialDescription:
     "All your AI in one app, powered by FloBrain, to boost productivity, wellness, and lifestyle.",
 });
@@ -96,106 +102,109 @@ const Glyph = ({ d }: { d: string }) => (
 
 export default function HomePage() {
   return (
-    <div className="page-home">
-      <main>
-        {/* -------------------------------------------------------- HERO */}
-        <section className="home-hero">
-          <div className="glow" />
-          <div className="grid-bg" />
-          <div className="inner">
-            <h1 className="head-accent">{site.tagline}</h1>
-            <p className="sub">
-              <span className="strong">All your AI in one app.</span>
-              <br />
-              Powered by <span className="caipo">FloBrain</span>,<br />
-              to boost productivity, wellness, and lifestyle.
-            </p>
-            <a className="hero-cta" href={site.demoMailto}>
-              Request a demo
-            </a>
-            <div className="hero-cue" aria-hidden="true">
-              <span className="txt">Scroll</span>
-              <span className="ln" />
+    <>
+      <JsonLd data={pageGraph(seo)} />
+      <div className="page-home">
+        <main>
+          {/* -------------------------------------------------------- HERO */}
+          <section className="home-hero">
+            <div className="glow" />
+            <div className="grid-bg" />
+            <div className="inner">
+              <h1 className="head-accent">{site.tagline}</h1>
+              <p className="sub">
+                <span className="strong">All your AI in one app.</span>
+                <br />
+                Powered by <span className="caipo">FloBrain</span>,<br />
+                to boost productivity, wellness, and lifestyle.
+              </p>
+              <a className="hero-cta" href={site.demoMailto}>
+                Request a demo
+              </a>
+              <div className="hero-cue" aria-hidden="true">
+                <span className="txt">Scroll</span>
+                <span className="ln" />
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* --------------------------------------------------- CHALLENGE */}
-        <section className="band dark" id="challenge">
-          <div className="wrap">
-            <div className="challenge">
-              <div className="challenge-aside">
-                <h2
-                  className="reveal"
-                  style={{
-                    fontSize: "clamp(2rem,4.4vw,3.6rem)",
-                    fontWeight: 500,
-                    letterSpacing: "-.03em",
-                  }}
-                >
-                  The Challenge
+          {/* --------------------------------------------------- CHALLENGE */}
+          <section className="band dark" id="challenge">
+            <div className="wrap">
+              <div className="challenge">
+                <div className="challenge-aside">
+                  <h2
+                    className="reveal"
+                    style={{
+                      fontSize: "clamp(2rem,4.4vw,3.6rem)",
+                      fontWeight: 500,
+                      letterSpacing: "-.03em",
+                    }}
+                  >
+                    The Challenge
+                  </h2>
+                  <p className="sub reveal" data-delay="120">
+                    Managing your health and wellness can be simpler with the right support.
+                  </p>
+                </div>
+
+                <div className="challenge-list">
+                  {challenges.map((c) => (
+                    <article className="ch-item reveal" key={c.title}>
+                      <span className="ic">
+                        <Glyph d={c.path} />
+                      </span>
+                      <div>
+                        <h3>{c.title}</h3>
+                        <p>{c.body}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ---------------------------------------------------- SOLUTION */}
+          <section className="band dark" id="solution">
+            <div className="wrap">
+              <div className="section-head center">
+                <h2 className="reveal">
+                  The MoodChanger.ai{" "}
+                  <span style={{ color: "var(--yellow-txt)", fontWeight: 800 }}>Solution</span>
                 </h2>
                 <p className="sub reveal" data-delay="120">
-                  Managing your health and wellness can be simpler with the right support.
+                  <span style={{ color: "var(--caipo)", fontWeight: 600 }}>CAIPO</span> and
+                  MoodChanger.ai work together to provide intelligent, personalized support.
                 </p>
               </div>
 
-              <div className="challenge-list">
-                {challenges.map((c) => (
-                  <article className="ch-item reveal" key={c.title}>
+              <div className="solution-grid">
+                {solutions.map((s) => (
+                  <article className="sol reveal" data-delay={s.delay} key={s.title}>
                     <span className="ic">
-                      <Glyph d={c.path} />
+                      <Glyph d={s.path} />
                     </span>
-                    <div>
-                      <h3>{c.title}</h3>
-                      <p>{c.body}</p>
-                    </div>
+                    <h3>{s.title}</h3>
+                    <p>{s.body}</p>
+                    {s.inputs && <p className="sol-inputs">{s.inputs}</p>}
                   </article>
                 ))}
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ---------------------------------------------------- SOLUTION */}
-        <section className="band dark" id="solution">
-          <div className="wrap">
-            <div className="section-head center">
-              <h2 className="reveal">
-                The MoodChanger.ai{" "}
-                <span style={{ color: "var(--yellow-txt)", fontWeight: 800 }}>Solution</span>
-              </h2>
-              <p className="sub reveal" data-delay="120">
-                <span style={{ color: "var(--caipo)", fontWeight: 600 }}>CAIPO</span> and
-                MoodChanger.ai work together to provide intelligent, personalized support.
-              </p>
+          {/* ------------------------------------------------ HOW IT WORKS */}
+          <section className="band dark" id="how">
+            <div className="wrap">
+              <div className="section-head center">
+                <h2 className="reveal">How MoodChanger.ai Works</h2>
+              </div>
+              <HowItWorks />
             </div>
-
-            <div className="solution-grid">
-              {solutions.map((s) => (
-                <article className="sol reveal" data-delay={s.delay} key={s.title}>
-                  <span className="ic">
-                    <Glyph d={s.path} />
-                  </span>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                  {s.inputs && <p className="sol-inputs">{s.inputs}</p>}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------ HOW IT WORKS */}
-        <section className="band dark" id="how">
-          <div className="wrap">
-            <div className="section-head center">
-              <h2 className="reveal">How MoodChanger.ai Works</h2>
-            </div>
-            <HowItWorks />
-          </div>
-        </section>
-      </main>
-    </div>
+          </section>
+        </main>
+      </div>
+    </>
   );
 }

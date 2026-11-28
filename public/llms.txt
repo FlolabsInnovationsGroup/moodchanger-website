@@ -1,0 +1,20 @@
+# MoodChanger.ai
+
+> MoodChanger.ai is an AI wellbeing app by FloLabs Innovations Group, powered by FloBrain and working with CAIPO. It turns data from wearables and smart devices into personalized insights for people, athletes and pets: all your AI in one app, to boost productivity, wellness, and lifestyle.
+
+Contact: hello@moodchanger.ai
+
+## Pages
+
+- [Home](https://www.moodchanger.ai/): What MoodChanger.ai is, the wellbeing challenges it addresses, and how CAIPO and MoodChanger.ai work together to give 24/7 AI support and personalized insights.
+- [Wearables](https://www.moodchanger.ai/wearables): Twelve AI-connected wearables (smart glasses, EEG hardware, smart ring, brain monitoring, smart foot pods, smart insoles, smart watch, exoskeleton, smart gloves, smart shirt, smart suit and smart posture trainer), each paired with CAIPO for real-time insight into focus, recovery and wellbeing.
+- [Smart Devices](https://www.moodchanger.ai/smart-devices): AI Health Insights, Smart Scale, Smart Bottle and Smart Robots, connected devices that feed CAIPO for healthier, calmer, more productive days.
+- [People](https://www.moodchanger.ai/people): AI-powered daily support for people managing allergies, stuttering and cognitive loss.
+- [Athletes](https://www.moodchanger.ai/athletes): Helps athletes track readiness, build resilience, recover smarter and stay focused with real-time insights across individual and team sports.
+- [Pets](https://www.moodchanger.ai/pets): Smart AI pet health monitoring for dogs and cats: track your pet's health, emotions and activities with AI insights, smart collars, feeders and calming systems.
+
+## Related
+
+- [FloLabs Innovations Group](https://www.flolabsinnovations.com/): The parent company behind MoodChanger.ai.
+- [FloBrain](https://www.flobrain.ai/): The AI that powers MoodChanger.ai.
+- [CAIPO](https://www.caipo.ai/): Works together with MoodChanger.ai to provide intelligent, personalized support.

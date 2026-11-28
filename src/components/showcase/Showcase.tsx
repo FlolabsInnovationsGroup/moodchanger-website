@@ -186,6 +186,8 @@ export default function Showcase({
               >
                 <div
                   className="shot"
+                  role="img"
+                  aria-label={item.name}
                   style={
                     item.shot
                       ? { background: `#08141c url(${item.shot}) center/cover no-repeat` }
@@ -295,6 +297,7 @@ export default function Showcase({
               <div className="dp-hero">
                 <div
                   className="shot"
+                  aria-hidden="true"
                   style={
                     item.shot
                       ? { background: `#08141c url(${item.shot}) center/cover no-repeat` }

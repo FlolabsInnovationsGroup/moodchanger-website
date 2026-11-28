@@ -5,8 +5,10 @@ export const site = {
   url: "https://www.moodchanger.ai",
   tagline: "Transforming your wellbeing, one insight at a time",
   description:
-    "All your AI in one app, powered by FloBrain, to boost productivity, wellness, and lifestyle. MoodChanger.ai turns data from your wearables and smart devices into personalized insights.",
+    "Powered by FloBrain, MoodChanger.ai turns data from your wearables and smart devices into personalized insights for mood, focus, recovery and wellbeing.",
   parent: "FloLabs Innovations Group",
+  parentUrl: "https://www.flolabsinnovations.com/",
+  email: "hello@moodchanger.ai",
   demoMailto: "mailto:hello@moodchanger.ai?subject=Request%20a%20demo",
   social: {
     youtube: "https://www.youtube.com/@flolabsinnovation",
