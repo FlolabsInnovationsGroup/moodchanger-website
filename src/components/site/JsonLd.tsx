@@ -8,7 +8,8 @@ export default function JsonLd({ data }: { data: Record<string, unknown> }) {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, "\u003c"),
+        // "\\u003c" is the six-character JSON escape; "\\u003c" alone is a literal "<"
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
       }}
     />
   );
