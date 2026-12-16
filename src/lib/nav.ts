@@ -91,7 +91,7 @@ export const footerProjects: NavLink[] = [
 
 /** Footer "Company" column. */
 export const footerCompany: NavLink[] = [
-  { label: "Careers", href: "https://www.flolabsinnovations.com/" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "https://www.flolabsinnovations.com/" },
   { label: "Merch", href: "https://flolabsrd.notion.site/merch-background" },
 ];

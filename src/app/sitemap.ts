@@ -15,6 +15,7 @@ const routes: { path: string; lastModified: string }[] = [
   { path: "/people", lastModified: "2026-08-17" },
   { path: "/athletes", lastModified: "2026-08-17" },
   { path: "/pets", lastModified: "2026-08-17" },
+  { path: "/careers", lastModified: "2026-12-16" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -39,6 +39,11 @@ export const socialCards = {
     subline: "Notice anxiety, stress and behavior patterns your pet cannot tell you about.",
     alt: `${site.name} for Pets — Smart AI Pet Health Monitoring`,
   },
+  "/careers": {
+    headline: "Careers",
+    subline: "Remote internships helping build AI wellbeing insights from wearables and smart devices.",
+    alt: `Careers at ${site.name} — remote internships`,
+  },
 } satisfies Record<string, SocialCard>;
 
 export type SocialPath = keyof typeof socialCards;

@@ -76,11 +76,17 @@ export default function Footer() {
 
         <nav className="mcf-col" aria-label="Company">
           <h4 className="mcf-h">Company</h4>
-          {footerCompany.map((l) => (
-            <a href={l.href} key={l.label} target="_blank" rel="noopener">
-              {l.label}
-            </a>
-          ))}
+          {footerCompany.map((l) =>
+            l.href.startsWith("/") ? (
+              <Link href={l.href} key={l.label}>
+                {l.label}
+              </Link>
+            ) : (
+              <a href={l.href} key={l.label} target="_blank" rel="noopener">
+                {l.label}
+              </a>
+            ),
+          )}
         </nav>
       </div>
       <div className="mcf-bar">Live Long and Prosper</div>

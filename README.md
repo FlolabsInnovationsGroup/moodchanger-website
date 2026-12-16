@@ -26,6 +26,7 @@ npm run lint                     # eslint
 | `/people`        | `People.html`      |
 | `/athletes`      | `Athletes.html`    |
 | `/pets`          | `Pets.html`        |
+| `/careers`       | (new; internships) |
 
 ## Layout of the code
 
