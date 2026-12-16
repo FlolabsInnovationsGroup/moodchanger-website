@@ -8,7 +8,8 @@ const prefersReducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion:reduce)").matches;
 
 function playVideo(v: HTMLVideoElement | null) {
-  if (!v) return;
+  // `.hero-video` is also used on <img> heroes (e.g. /careers); only real videos can play.
+  if (!(v instanceof HTMLVideoElement)) return;
   v.muted = true;
   v.play()?.catch(() => {
     /* autoplay blocked until the first interaction — kicked again below */
